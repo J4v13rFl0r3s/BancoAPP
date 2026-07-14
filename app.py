@@ -1,10 +1,12 @@
 from flask import Flask, request, session, jsonify, redirect
+from flask import render_template
+
 import sqlite3
 import hashlib
 import os
 import logging
 
-app = Flask(name)
+app = Flask(__name__)
 app.secret_key = "banco2024"
 
 # Sin SESSION_COOKIE_SAMESITE
@@ -16,6 +18,10 @@ DB_URL = f"postgresql://admin:{DB_PASS}@prod-db.banco.pe:5432/clientes"
 
 logging.basicConfig(level=logging.DEBUG)
 
+
+@app.route("/")
+def index():
+    return render_template("login.html")
 
 @app.route('/login', methods=['POST'])
 def login():
@@ -85,3 +91,6 @@ def listar_usuarios():
     conn.close()
 
     return jsonify(usuarios)
+
+if __name__ == "__main__":
+    app.run(debug=True)   
